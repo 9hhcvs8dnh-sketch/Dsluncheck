@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LunchFlow - 급식실 대기시간 최적화 프로그램</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="logo">LunchFlow System</div>
+        <h1>급식실 대기시간</h1>
+        <p>대기행렬과 시뮬레이션을 통한 최적 운영 방식 분석</p>
+    </header>
+
+    <div class="card">
+        <div class="card-title">🏫 현재 급식 시스템 입력</div>
+        
+        <div class="input-grid">
+            <div class="input-group">
+                <label>총 학생 수</label>
+                <input type="number" id="totalStudents" value="680">
+            </div>
+            <div class="input-group">
+                <label>배식대 수</label>
+                <input type="number" id="numLines" value="4">
+            </div>
+            <div class="input-group">
+                <label>평균 배식 소요시간 (초)</label>
+                <input type="number" id="avgServiceTime" value="18">
+            </div>
+            <div class="input-group">
+                <label>
+                    피크타임 집중도 계수 
+                    <span class="info-icon" onclick="toggleTooltip()">💡</span>
+                </label>
+                <input type="number" id="peakFactor" value="1.4" step="0.1">
+                
+                <!-- 💡 아이콘을 누르면 나오는 도움말 박스 -->
+                <div id="tooltipBox" class="tooltip-box">
+                    <strong>피크타임 집중도 계수란?</strong><br>
+                    특정 시간대(예: 13:00~13:20)에 학생들이 얼마나 한꺼번에 몰리는지 보여주는 수치입니다. 모를 땐 기본값(1.4)을 그대로 써도 충분해요!
+                </div>
+            </div>
+        </div>
+
+        <button class="cta-button" onclick="runSimulation()">분석 시작하기</button>
+    </div>
+
+    <div class="card" id="result-section">
+        <div class="card-title">📊 시뮬레이션 분석 결과</div>
+        
+        <table class="result-table">
+            <tr>
+                <th>지표 항목</th>
+                <th>예상 결과</th>
+            </tr>
+            <tr>
+                <td>평균 대기시간</td>
+                <td id="resAvgWait">--</td>
+            </tr>
+            <tr>
+                <td>최대 대기시간</td>
+                <td id="resMaxWait">--</td>
+            </tr>
+            <tr>
+                <td>최대 대기 인원</td>
+                <td id="resMaxQueue">--</td>
+            </tr>
+            <tr>
+                <td>배식대 평균 가동률</td>
+                <td id="resUtilRate">--</td>
+            </tr>
+        </table>
+
+        <div class="ai-comment" id="aiInterpretation"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
